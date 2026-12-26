@@ -39,6 +39,11 @@ def validate(text: str) -> str:
         raise ValueError("no padding whitespace")
     if not text.endswith("."):
         raise ValueError("entry should end as a complete sentence")
+    if not text[0].isupper():
+        raise ValueError("entry should open with a capital letter")
+    # The garnish must come after the cook, not before it.
+    if text.index("spring onion") < text.index("3 minutes"):
+        raise ValueError("finish should follow the timed cook")
     return text
 
 
